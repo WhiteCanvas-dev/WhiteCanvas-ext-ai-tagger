@@ -27,55 +27,55 @@ When several images are selected, tags found in all of them appear under "Common
 
 ## Settings
 
-Change these under Settings → Extension → AI Tagger. The labels are shown in Japanese.
+Change these under Settings → Extension → AI Tagger.
 
 **Tagger and thresholds**
 
 | Setting | What it controls | Default |
 |---|---|---|
-| Tagger (使用するタガー) | Which tagger extension to use. When empty, the first one found is used | Empty |
-| General threshold (しきい値: 一般タグ（0〜1）) | Minimum confidence for general, copyright, artist and meta tags | 0.35 |
-| Character threshold (しきい値: キャラクタータグ（0〜1）) | Minimum confidence for character tags. Higher by default because wrong names stand out | 0.85 |
-| MCut (しきい値を自動で決める（MCut）) | Cuts at the biggest drop in confidence, so the number of tags changes per image | Off |
-| Max suggestions (候補の上限本数（0 で無制限）) | The most suggestions to show. 0 means no limit | 40 |
+| Tagger | Which tagger extension to use. When empty, the first one found is used | Empty |
+| Threshold: general tags (0–1) | Minimum confidence for general, copyright, artist and meta tags | 0.35 |
+| Threshold: character tags (0–1) | Minimum confidence for character tags. Higher by default because wrong names stand out | 0.85 |
+| Choose the threshold automatically (MCut) | Cuts at the biggest drop in confidence, so the number of tags changes per image | Off |
+| Max number of candidates (0 for no limit) | The most suggestions to show. 0 means no limit | 40 |
 
 **Categories**
 
 | Setting | Default |
 |---|---|
-| Include general tags (一般タグを含める) | On |
-| Include character tags (キャラクタータグを含める) | On |
-| Include copyright tags (作品（copyright）タグを含める) | On |
-| Include artist tags (絵師（artist）タグを含める) | Off |
-| Include meta tags such as highres (メタ（highres 等）タグを含める) | Off |
+| Include general tags | On |
+| Include character tags | On |
+| Include copyright tags | On |
+| Include artist tags | Off |
+| Include meta tags (highres etc.) | Off |
 
 **Tag names**
 
 | Setting | What it controls | Default |
 |---|---|---|
-| Underscores to spaces (アンダースコアを空白にする) | `long_hair` → `long hair` | On |
-| Exclude list (除外するタグ) | Tags never to suggest, one per line. `*` is a wildcard, as in `*_background` | Empty |
-| Replace list (置換表) | One `original=new` per line, as in `hatsune_miku=初音ミク`. An empty right side drops the tag | Empty |
-| Parent tags (一般タグ / キャラクタータグ / 作品タグ / 絵師タグ / メタタグの親タグ) | Puts each category under a parent tag, as in `キャラ/hatsune miku`. Empty adds the tag at the top level | General: empty, character: `キャラ`, copyright: `作品`, artist: `絵師`, meta: empty |
+| Replace underscores with spaces (long_hair → long hair) | `long_hair` → `long hair` | On |
+| Tags to exclude (one per line; * works as a wildcard) | Tags never to suggest, one per line. `*` is a wildcard, as in `*_background` | Empty |
+| Replacement table (one per line: original tag=replacement; an empty replacement excludes the tag) | One `original=new` per line, as in `hatsune_miku=初音ミク`. An empty right side drops the tag | Empty |
+| Parent tag for general / character / copyright / artist / meta tags | Puts each category under a parent tag, as in `キャラ/hatsune miku`. Empty adds the tag at the top level | General: empty, character: `キャラ`, copyright: `作品`, artist: `絵師`, meta: empty |
 
 **Rating**
 
 | Setting | What it controls | Default |
 |---|---|---|
-| Save rating (レーティングをメタデータに保存して右パネルに出す) | Shows the rating in the right panel and makes it searchable with `airating:` | On |
-| Add rating as a tag (レーティングをタグとして付ける) | Also adds the rating as a tag, as in `レーティング/NSFW` | Off |
-| Rating tag parent (レーティングタグの親タグ（空欄で直下）) | The parent tag for the rating tag | `レーティング` |
-| Rating names (レーティングの表示名) | What to call each rating the tagger returns, one `value=name` per line. The name is used in the right panel, in `airating:`, and as the tag name | `general`, `sensitive`, `questionable` = `SFW`; `explicit` = `NSFW` |
+| Save the rating as metadata and show it in the right panel | Shows the rating in the right panel and makes it searchable with `airating:` | On |
+| Add the rating as a tag | Also adds the rating as a tag, as in `レーティング/NSFW` | Off |
+| Parent tag for rating tags (empty for top level) | The parent tag for the rating tag | `レーティング` |
+| Rating display names (one per line: tagger value=display name) | What to call each rating the tagger returns, one `value=name` per line. The name is used in the right panel, in `airating:`, and as the tag name | `general`, `sensitive`, `questionable` = `SFW`; `explicit` = `NSFW` |
 
 **Behavior**
 
 | Setting | What it controls | Default |
 |---|---|---|
-| Hide existing tags (既に付いているタグは候補に表示しない) | When off, tags the image already has are shown faded and are not added again | Off |
-| Add without asking (確認なしで付与する（候補ダイアログを出さない）) | Skips the dialog and adds every suggestion above the thresholds right away | Off |
-| Search captions (タガーが説明文（caption）を返したら全文検索の対象に登録する) | If the tagger returns a caption, adds it to full-text search | On |
-| Batch limit (一括処理の上限件数) | The most images processed from one right-click | 20 |
-| Timeout per image in ms (1 枚あたりのタイムアウト（ミリ秒）) | How long to wait for each image | 120000 |
+| Hide tags that are already added from the candidates | When off, tags the image already has are shown faded and are not added again | Off |
+| Add without confirmation (don't show the suggestion dialog) | Skips the dialog and adds every suggestion above the thresholds right away | Off |
+| Register captions returned by the tagger for full-text search | If the tagger returns a caption, adds it to full-text search | On |
+| Max items per batch | The most images processed from one right-click | 20 |
+| Timeout per image (ms) | How long to wait for each image | 120000 |
 
 ## Good to know
 
