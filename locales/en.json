@@ -78,5 +78,6 @@
   "aiTagger.settings.batch_limit.label": "Max items per batch",
   "aiTagger.settings.batch_limit.description": "The maximum number of items processed when you right-click a multiple selection. You can't operate the app during inference, so don't set it too high",
   "aiTagger.settings.timeout_ms.label": "Timeout per image (ms)",
-  "aiTagger.searchFilters.airating.label": "AI rating"
+  "aiTagger.searchFilters.airating.label": "AI rating",
+  "aiTagger.manifest.description": "Suggests Danbooru-style tags for images with AI and adds them. The inference is left to provider extensions that offer tagger:* (such as wd.tagger); this extension handles thresholds, exclusions, replacements, sorting tags under parent tags, and the suggestion dialog."
 }
