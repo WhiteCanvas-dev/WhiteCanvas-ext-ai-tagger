@@ -651,7 +651,29 @@ function suggest(ids) {
   render();
 }
 
+// 検索の airating: の値の候補（T326）。設定「レーティングの表示名」で決まる名前を、まだ判定した画像が無くても出す
+// （以前は保存済みの値だけが候補で、NSFW と判定した画像が無いと SFW しか出なかった）。並びは対応表に書いた順で、同じ名前は 1 つ
+function registerRatingSuggestions() {
+  var names = ratingNameMap(setting('rating_names', null));
+  var seen = {};
+  var items = [];
+  Object.keys(names).forEach(function (raw) {
+    var name = names[raw];
+    if (seen[name]) return;
+    seen[name] = true;
+    // 値に空白を含めるときは %20（検索の値は空白で区切られるため）
+    items.push({ value: 'airating:' + name.replace(/ /g, '%20'), label: name });
+  });
+  app.search.registerSuggestions('airating', t('aiTagger.searchFilters.airating.label'), items);
+}
+
+// 表示名を変えたら候補も変える（settings-changed は自分の Extension にだけ届く）
+app.settings.onChange(function () {
+  registerRatingSuggestions();
+});
+
 app.hooks.register('app-started', function () {
+  registerRatingSuggestions();
   app.ui.addContextMenuItem({
     label: t('aiTagger.menu.suggest'),
     actionHook: 'ai-tagger:suggest',
