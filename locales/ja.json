@@ -79,5 +79,5 @@
   "aiTagger.settings.batch_limit.description": "複数選択で右クリックしたときに処理する最大件数。推論中は操作できないので大きくしすぎない",
   "aiTagger.settings.timeout_ms.label": "1 枚あたりのタイムアウト（ミリ秒）",
   "aiTagger.searchFilters.airating.label": "AI レーティング",
-  "aiTagger.manifest.description": "画像に Danbooru 形式のタグを AI で提案・付与する。推定エンジンは tagger:* を公開するプロバイダー Extension（wd.tagger 等）に委ね、しきい値・除外・置換・親タグへの振り分けなどの整形と候補ダイアログを担当する。"
+  "aiTagger.manifest.description": "画像に合うタグを AI が提案し、選んだものを付けます。タグを推定する Extension（WD Tagger など）と一緒に使います。"
 }
